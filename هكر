@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>System Interface</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  text-align: center;
+  overflow: hidden;
+}
+
+#container {
+  position: relative;
+  z-index: 2;
+  margin-top: 20vh;
+}
+
+#status {
+  font-size: 22px;
+}
+
+#sub {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #00cc00;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+</style>
+</head>
+
+<body onclick="goFullScreen()">
+
+<div id="container">
+  <div id="status">System Initializing...</div>
+  <div id="sub">Loading modules...</div>
+</div>
+
+<canvas id="matrix"></canvas>
+
+<script>
+// Fullscreen
+function goFullScreen() {
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen();
+  }
+}
+
+// Matrix effect
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for (let i = 0; i < columns; i++) drops[i] = 1;
+
+function draw() {
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#0f0";
+  ctx.font = fontSize + "px monospace";
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters[Math.floor(Math.random() * letters.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+      drops[i] = 0;
+
+    drops[i]++;
+  }
+}
+setInterval(draw, 33);
+
+// Fake loading text changes
+const status = document.getElementById("status");
+const sub = document.getElementById("sub");
+
+setTimeout(() => {
+  status.innerText = "System Scan Complete";
+  sub.innerText = "No threats detected";
+}, 3000);
+
+setTimeout(() => {
+  status.innerText = "Welcome";
+  sub.innerText = "Demo Mode Active";
+}, 6000);
+</script>
+
+</body>
+</html>
